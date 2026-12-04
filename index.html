@@ -223,6 +223,12 @@ input[type="date"] { min-height: 44px; }
 #story .spots { display: grid; gap: 18px; margin-top: 26px; } #story .row2 { display: flex; justify-content: space-between; font-size: 16px; } #story .sbar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.22); margin: 6px 0 4px; overflow: hidden; } #story .sbar i { display: block; height: 100%; background: #fff; border-radius: 8px; } #story .spot .ss { font-size: 13px; }
 #story .sbars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 34px; } #story .sbars div { flex: 1; background: rgba(255,255,255,.25); border-radius: 10px 10px 4px 4px; position: relative; } #story .sbars div.hi { background: #fff; } #story .sbars small { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; opacity: .8; }
 #story .shint { text-align: center; font-size: 12px; opacity: .55; }
+/* Wrapped look (4 Dec 2026): a bold colour per card, bigger lines */
+#story { transition: background .35s ease; }
+#story[data-s="0"] { background: linear-gradient(160deg, #4B3BEA, #22197A); } #story[data-s="1"] { background: linear-gradient(160deg, #0F8A5F, #064A33); }
+#story[data-s="2"] { background: linear-gradient(160deg, #D6336C, #7A1238); } #story[data-s="3"] { background: linear-gradient(160deg, #D9480F, #7A2405); }
+#story[data-s="4"] { background: linear-gradient(160deg, #7A3EE8, #351473); }
+#story .sh { font-size: 44px; text-wrap: balance; } #story .sh.big { font-size: 64px; } #story .ss { font-size: 17px; line-height: 1.45; }
 .sring3 { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fill, var(--green)); margin: 0 8px 0 3px; animation: sring2 2.4s ease-in-out infinite; }
 .gtile.sprev { opacity: .55; }
 .gtile.sring2 { box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fill, var(--green)); animation: sring2 2.4s ease-in-out infinite; }
@@ -1385,7 +1391,7 @@ const POT_ORDER = ['rent', 'groceries', 'savings', 'investing', 'everyday', 'fun
 // tools/build.js flips GLOBAL for the everyone version; everything it changes checks this flag.
 const GLOBAL = true;
 // Which build this is, e.g. ['v74', '31 Oct 2026', 'c50b925']: filled in by tools/build.js.
-const APP_VERSION = ["v0.3.1","4 Dec 2026","49bd776"];
+const APP_VERSION = ["v0.3.1","4 Dec 2026","64a2c50"];
 const PLANET = '<svg class="planet" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-22 12 12)"/></svg>';
 const MARK = GLOBAL ? 'WDMMG' + PLANET : 'WDMMG';
 const POT_NAMES = { subs: 'Bills', buffer: 'Income buffer', debt: 'Debt', yearly: 'Yearly costs', lent: GLOBAL ? 'Money lent' : 'nxtdoor Bank', rent: 'Rent practice', groceries: 'Groceries', savings: 'Savings', investing: 'Investing', everyday: 'Everyday spending', fun: 'Fun money' };
@@ -3579,14 +3585,26 @@ function recapSlides(P) {
   const pool = weeks.filter((w) => w.full), best = (pool.length ? pool : weeks).slice().sort((x, y) => x.g - y.g)[0], avg = weeks.reduce((t, w) => t + w.g, 0) / Math.max(1, weeks.length), maxW = Math.max(1, ...weeks.map((w) => w.g));
   const places = topPlaces(P), won = (state.chalDone || []).filter((c) => c.ok && c.to >= isoOf(a) && c.to <= isoOf(b)).length;
   const range = `${dShort(a)} – ${dShort(b)}`;
+  // Wrapped voice (Edd, 4 Dec 2026): same six cards and figures, said with some swagger. The line picked for a
+  // result is fixed per month (so a replay says the same thing) but changes from month to month.
+  const pick = (a) => a[[...P].reduce((t, c) => t + c.charCodeAt(0), 0) % a.length];
+  const prevN = gp ? monName(PP) : '';
+  const head1 = { A: [`${name} said: main character energy.`, `Okay, financial genius.`], B: [`Solid month. Not legendary. Solid.`, `Respectable. Your bank nodded at you.`],
+    C: [`${name} was… fine. We've all been fine.`], D: [`${name} was a lot. Let's not dwell.`], E: [`${name} happened. We're moving on.`], F: [`${name} owes you an apology. Or you owe it one.`] }[g.letter];
+  const delta = gp ? (g.score > gp.score ? ` · +${g.score - gp.score} on ${prevN}. Growth.` : g.score < gp.score ? ` · −${gp.score - g.score} on ${prevN}. We saw that.` : ` · same as ${prevN}. Consistent.`) : '';
+  const saveLine = nsp == null ? (ns >= 0 ? 'Your first full month. Not bad for a rookie.' : 'Your first full month. Everyone starts somewhere.')
+    : ns < 0 ? 'Savings went on holiday. Without you.'
+    : ns >= nsp ? `${fmtN(ns - nsp)} more than ${prevN}. Rich behaviour.` : `${fmtN(nsp - ns)} less than ${prevN}. We saw that. We're not saying anything.`;
+  const topLine = !top.spent ? 'Barely spent a thing. Who are you?' : top.p === 'fun' ? `${potName('fun')} really lived up to its name.` : top.p === 'groceries' ? 'You ate well. Expensively.' : `${potName(top.p)} did the heavy lifting.`;
+  const pl = places[0];
   return [
-    `<div class="sk">${name} · ${range}</div><div class="sh">${name} is done</div><div class="sgr"><span class="gtile g-${g.letter}">${g.letter}</span><div><b>${g.score} points</b><div class="ss">${GRADE_SHORT[g.letter]}${gp ? ` · ${g.score >= gp.score ? '+' : ''}${g.score - gp.score} on ${monName(PP)}` : ''}</div></div></div>`,
-    `<div class="sk">Saved</div><div class="sh num">${sgnN(ns)}</div><div class="ss">${nsp == null ? 'Your first full month in the app.' : ns >= nsp ? `${fmtN(ns - nsp)} more than ${monName(PP)}.` : `${fmtN(nsp - ns)} less than ${monName(PP)}.`}</div>`,
-    `<div class="sk">Where your spending went</div><div class="sh">${top.spent ? `Most went on ${potName(top.p)}` : 'Hardly anything spent'}</div><div class="spots">${pots.map((x) => `<div class="spot"><div class="row2"><span>${potName(x.p)}</span><b class="num">${fmtN(x.spent)}</b></div><div class="sbar"><i style="width:${x.budget ? Math.min(100, Math.round((x.spent / x.budget) * 100)) : 0}%"></i></div><div class="ss">${x.budget ? `${Math.round((x.spent / x.budget) * 100)}% of ${fmtN(x.budget)}` : 'no budget'}</div></div>`).join('')}</div>`,
-    `<div class="sk">Best week</div><div class="sh">${dShort(best.from)} – ${dShort(best.to)}</div><div class="ss">${best.g <= 0 ? 'Nothing spent from your pots that week.' : `You spent ${fmtN(best.g)}${avg > 0 && best.g < avg ? `, ${Math.round((1 - best.g / avg) * 100)}% below your usual week` : ''}.`}</div>
+    `<div class="sk">Your ${name}, wrapped · ${range}</div><div class="sh">${head1 ? pick(head1) : name + ' is done'}</div><div class="sgr"><span class="gtile g-${g.letter}">${g.letter}</span><div><b>${g.score} points</b><div class="ss">${GRADE_SHORT[g.letter]}${delta}</div></div></div>`,
+    `<div class="sk">You saved</div><div class="sh big num">${sgnN(ns)}</div><div class="ss">${saveLine}</div>`,
+    `<div class="sk">Where it all went</div><div class="sh">${topLine}</div><div class="spots">${pots.map((x) => `<div class="spot"><div class="row2"><span>${potName(x.p)}</span><b class="num">${fmtN(x.spent)}</b></div><div class="sbar"><i style="width:${x.budget ? Math.min(100, Math.round((x.spent / x.budget) * 100)) : 0}%"></i></div><div class="ss">${x.budget ? `${Math.round((x.spent / x.budget) * 100)}% of ${fmtN(x.budget)}` : 'no budget'}</div></div>`).join('')}</div>`,
+    `<div class="sk">Your best week</div><div class="sh">${dShort(best.from)} – ${dShort(best.to)}</div><div class="ss">${best.g <= 0 ? 'Nothing spent from your pots. Monk mode.' : `Just ${fmtN(best.g)}${avg > 0 && best.g < avg ? `, ${Math.round((1 - best.g / avg) * 100)}% under your usual week` : ''}. Frame it.`}</div>
       <div class="sbars">${weeks.map((w, i) => `<div class="${w === best ? 'hi' : ''}" style="height:${Math.max(6, Math.round((w.g / maxW) * 100))}%"><small>wk ${i + 1}</small></div>`).join('')}</div>`,
-    `<div class="sk">Habits</div><div class="sh">${ex.length} thing${ex.length === 1 ? '' : 's'} logged</div><div class="ss">${places.length ? `Most at ${esc(places[0].name)}: ${fmtN(places[0].g)} over ${places[0].n} visit${places[0].n === 1 ? '' : 's'}.` : 'Add the shop as a note to see where you spend most.'}</div>${won ? `<div class="ss" style="margin-top:14px">Challenges finished: <b>${won}</b></div>` : ''}`,
-    `<div class="sk">Next up</div><div class="sh">On to ${monName(now)}</div><div class="ss">${fmtN(leftToSpend(now).left)} left to spend this cycle. You've got this.</div>`,
+    `<div class="sk">Your habits</div><div class="sh">${ex.length} thing${ex.length === 1 ? '' : 's'} logged</div><div class="ss">${pl ? `${esc(pl.name)} got ${fmtN(pl.g)} from you over ${pl.n} visit${pl.n === 1 ? '' : 's'}. ${pl.n > 2 ? 'They should know your name by now.' : 'A loyal customer in the making.'}` : 'Type the shop in the note and next month we’ll tell you who your favourite is.'}</div>${won ? `<div class="ss" style="margin-top:14px">Challenges won: <b>${won}</b>. Show-off.</div>` : ''}`,
+    `<div class="sk">Next up: ${monName(now)}</div><div class="sh">New month. Same you. Better numbers.</div><div class="ss">${fmtN(leftToSpend(now).left)} left to spend. Don’t make it weird.</div>`,
   ];
 }
 let story = null; // { P, i, slides, t0, paused, raf }
@@ -3599,6 +3617,7 @@ function storyOpen(P) {
 }
 function storyDraw() {
   const el = document.getElementById('story'); if (!el || !story) return;
+  el.dataset.s = story.i;
   el.innerHTML = `<div class="sseg">${story.slides.map((_, i) => `<i class="${i < story.i ? 'on' : ''}"><b${i === story.i ? ' id="sNow"' : ''}></b></i>`).join('')}</div>
     <button class="sx" data-storyx aria-label="Close">✕</button><div class="sbody" aria-live="polite">${story.slides[story.i]}</div><div class="shint">Tap for next · hold to pause</div>`;
 }
