@@ -1385,7 +1385,7 @@ const POT_ORDER = ['rent', 'groceries', 'savings', 'investing', 'everyday', 'fun
 // tools/build.js flips GLOBAL for the everyone version; everything it changes checks this flag.
 const GLOBAL = true;
 // Which build this is, e.g. ['v74', '31 Oct 2026', 'c50b925']: filled in by tools/build.js.
-const APP_VERSION = ["v0.3","4 Dec 2026","3728e8e"];
+const APP_VERSION = ["v0.3.1","4 Dec 2026","49bd776"];
 const PLANET = '<svg class="planet" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-22 12 12)"/></svg>';
 const MARK = GLOBAL ? 'WDMMG' + PLANET : 'WDMMG';
 const POT_NAMES = { subs: 'Bills', buffer: 'Income buffer', debt: 'Debt', yearly: 'Yearly costs', lent: GLOBAL ? 'Money lent' : 'nxtdoor Bank', rent: 'Rent practice', groceries: 'Groceries', savings: 'Savings', investing: 'Investing', everyday: 'Everyday spending', fun: 'Fun money' };
@@ -6368,7 +6368,7 @@ function renderOnboardW() {
   if (st === 'welcome') {
     $app.innerHTML = `<div class="obw obwel">
       <div class="mark obbig">${MARK}</div>
-      <h1 class="obt" style="text-align:center">See where your money goes, before it goes.</h1>
+      <h1 class="obt" style="text-align:center">Your money had a great weekend. Let’s find out where.</h1>
       <p class="obsub" style="text-align:center;margin:0 auto">Three quick questions, then you will see your own month. Everything stays on this phone.</p>
       <div class="obwbtns"><button class="btn" data-ob="next">Get started</button>
       <button class="btn plain" data-act="demoStart">Look around with sample money</button>
