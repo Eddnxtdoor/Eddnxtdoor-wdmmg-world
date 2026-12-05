@@ -215,14 +215,35 @@ input[type="date"] { min-height: 44px; }
 .lc-lab { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .goalbar { height: 14px; border-radius: 7px; background: rgba(255, 255, 255, .18); overflow: hidden; margin-top: 12px; }
 .goalbar i { display: block; height: 100%; background: #fff; border-radius: 7px; }
-#story { position: fixed; inset: 0; z-index: 90; background: linear-gradient(160deg, var(--fill, var(--green)), color-mix(in srgb, var(--fill, var(--green)) 55%, #000)); color: #fff; padding: calc(18px + env(safe-area-inset-top)) 22px 28px; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; animation: fade .25s ease; touch-action: manipulation; }
-#story .sseg { display: flex; gap: 4px; } #story .sseg i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; } #story .sseg i.on b, #story .sseg b { display: block; height: 100%; background: #fff; } #story .sseg i.on b { width: 100%; } #story .sseg i:not(.on) b:not(#sNow) { width: 0; }
-#story .sx { position: absolute; top: calc(30px + env(safe-area-inset-top)); right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 16px; }
-#story .sbody { margin-top: 56px; flex: 1; animation: rise .35s ease; } #story .sk { font-size: 14px; opacity: .8; } #story .sh { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 8px 0 10px; }
-#story .ss { font-size: 16px; opacity: .88; } #story .sgr { display: flex; gap: 16px; align-items: center; margin-top: 26px; font-size: 18px; } #story .sgr .gtile { box-shadow: 0 0 0 3px rgba(255,255,255,.5); }
-#story .spots { display: grid; gap: 18px; margin-top: 26px; } #story .row2 { display: flex; justify-content: space-between; font-size: 16px; } #story .sbar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.22); margin: 6px 0 4px; overflow: hidden; } #story .sbar i { display: block; height: 100%; background: #fff; border-radius: 8px; } #story .spot .ss { font-size: 13px; }
-#story .sbars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 34px; } #story .sbars div { flex: 1; background: rgba(255,255,255,.25); border-radius: 10px 10px 4px 4px; position: relative; } #story .sbars div.hi { background: #fff; } #story .sbars small { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; opacity: .8; }
-#story .shint { text-align: center; font-size: 12px; opacity: .55; }
+/* Month recap, Poster layout (Edd's pick 5 Dec 2026): a plain white screen (black in dark mode), black type,
+   one big picture in the middle of each card and the line underneath. No coloured background. */
+#story { --sb: #fff; --sf: #111318; position: fixed; inset: 0; z-index: 90; background: var(--sb); color: var(--sf); padding: calc(18px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; animation: fade .25s ease; touch-action: manipulation; }
+:root[data-theme="dark"] #story { --sb: #000; --sf: #F5F6F8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #story { --sb: #000; --sf: #F5F6F8; } }
+#story .sseg { display: flex; gap: 4px; } #story .sseg i { flex: 1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--sf) 18%, transparent); overflow: hidden; } #story .sseg i.on b, #story .sseg b { display: block; height: 100%; background: var(--sf); } #story .sseg i.on b { width: 100%; } #story .sseg i:not(.on) b:not(#sNow) { width: 0; }
+#story .sx { position: absolute; top: calc(30px + env(safe-area-inset-top)); right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--sf) 8%, transparent); color: var(--sf); font-size: 16px; }
+#story .sbody { margin-top: 30px; flex: 1; display: flex; flex-direction: column; min-height: 0; animation: rise .35s ease; } #story .sk { font-size: 14px; opacity: .6; }
+#story .shero { flex: 1; display: grid; place-items: center; position: relative; min-height: 0; padding: 12px 0; }
+#story .shero svg { width: min(78vw, 300px, 40vh); height: auto; overflow: visible; }
+#story .sh { font-size: clamp(28px, 8vw, 36px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 8px; text-wrap: balance; }
+#story .ss { font-size: 16px; opacity: .72; }
+#story .tk { stroke: color-mix(in srgb, var(--sf) 10%, transparent); } #story .fg { stroke: var(--sf); } #story svg text { fill: var(--sf); font-family: var(--font); }
+#story .bigL { position: absolute; font-size: min(30vw, 132px, 17vh); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+#story .bign { font-size: clamp(44px, 15vw, 68px); font-weight: 800; letter-spacing: -.04em; line-height: 1; text-align: center; } #story .bign small { font-size: .5em; opacity: .55; }
+#story .kbar { width: min(64vw, 240px); height: 10px; border-radius: 10px; background: color-mix(in srgb, var(--sf) 10%, transparent); margin: 20px auto 8px; overflow: hidden; } #story .kbar i { display: block; height: 100%; border-radius: 10px; background: var(--sf); }
+#story .lbl { font-size: 13px; opacity: .6; text-align: center; }
+#story .leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 16px; font-size: 13px; } #story .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+#story .sbars { align-self: end; display: flex; align-items: flex-end; gap: 9px; height: min(200px, 30vh); width: 100%; margin-bottom: 22px; } #story .sbars div { flex: 1; background: color-mix(in srgb, var(--sf) 12%, transparent); border-radius: 12px 12px 5px 5px; position: relative; } #story .sbars div.hi { background: var(--sf); } #story .sbars small { position: absolute; top: calc(100% + 5px); left: 0; right: 0; text-align: center; font-size: 11px; opacity: .6; }
+#story .sbars em { position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); background: var(--sf); color: var(--sb); font: 800 12px var(--font); font-style: normal; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+#story .slips { position: relative; width: min(76vw, 280px); aspect-ratio: 1.586; } #story .slips > div { position: absolute; inset: 0; border-radius: 18px; }
+/* The top slip is shaped like a bank card (Edd, 5 Dec 2026): card ratio, a small chip, a soft sheen. Kept quiet on purpose. */
+#story .slips .s0 { z-index: 2; background: linear-gradient(135deg, color-mix(in srgb, var(--sf) 88%, var(--sb)), var(--sf) 55%); color: var(--sb); padding: 18px 20px; display: flex; flex-direction: column; transform: rotate(-4deg); box-shadow: 0 14px 30px -14px rgba(0,0,0,.45); overflow: hidden; }
+#story .slips .s0::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, color-mix(in srgb, var(--sb) 14%, transparent) 50%, transparent 60%); pointer-events: none; }
+#story .slips .s1 { background: color-mix(in srgb, var(--sf) 18%, transparent); transform: rotate(2deg) translate(8px, 10px); } #story .slips .s2 { background: color-mix(in srgb, var(--sf) 8%, transparent); transform: rotate(6deg) translate(16px, 20px); }
+#story .slips .chip { width: 34px; height: 25px; border-radius: 6px; background: linear-gradient(135deg, color-mix(in srgb, var(--sb) 55%, var(--sf)), color-mix(in srgb, var(--sb) 30%, var(--sf))); margin: 14px 0 auto; position: relative; } #story .slips .chip::before { content: ''; position: absolute; inset: 7px 0; border-top: 1px solid color-mix(in srgb, var(--sf) 35%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--sf) 35%, transparent); }
+#story .slips .ct { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; opacity: .75; } #story .slips .cn { font-size: 13px; opacity: .75; } #story .slips b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+#story .ghost { position: absolute; font-size: min(42vw, 170px, 22vh); font-weight: 800; letter-spacing: -.05em; opacity: .06; line-height: 1; }
+#story .shint { text-align: center; font-size: 12px; opacity: .45; margin-top: 12px; }
 .sring3 { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fill, var(--green)); margin: 0 8px 0 3px; animation: sring2 2.4s ease-in-out infinite; }
 .gtile.sprev { opacity: .55; }
 .gtile.sring2 { box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fill, var(--green)); animation: sring2 2.4s ease-in-out infinite; }
@@ -1385,7 +1406,7 @@ const POT_ORDER = ['rent', 'groceries', 'savings', 'investing', 'everyday', 'fun
 // tools/build.js flips GLOBAL for the everyone version; everything it changes checks this flag.
 const GLOBAL = true;
 // Which build this is, e.g. ['v74', '31 Oct 2026', 'c50b925']: filled in by tools/build.js.
-const APP_VERSION = ["v0.3.1","4 Dec 2026","49bd776"];
+const APP_VERSION = ["v0.4","5 Dec 2026","7cf2846"];
 const PLANET = '<svg class="planet" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-22 12 12)"/></svg>';
 const MARK = GLOBAL ? 'WDMMG' + PLANET : 'WDMMG';
 const POT_NAMES = { subs: 'Bills', buffer: 'Income buffer', debt: 'Debt', yearly: 'Yearly costs', lent: GLOBAL ? 'Money lent' : 'nxtdoor Bank', rent: 'Rent practice', groceries: 'Groceries', savings: 'Savings', investing: 'Investing', everyday: 'Everyday spending', fun: 'Fun money' };
@@ -3579,14 +3600,38 @@ function recapSlides(P) {
   const pool = weeks.filter((w) => w.full), best = (pool.length ? pool : weeks).slice().sort((x, y) => x.g - y.g)[0], avg = weeks.reduce((t, w) => t + w.g, 0) / Math.max(1, weeks.length), maxW = Math.max(1, ...weeks.map((w) => w.g));
   const places = topPlaces(P), won = (state.chalDone || []).filter((c) => c.ok && c.to >= isoOf(a) && c.to <= isoOf(b)).length;
   const range = `${dShort(a)} – ${dShort(b)}`;
+  // Edd's lines (5 Dec 2026, picked in the Recap Lab: 1E 2C 3D 4C 5D 6D), with the same voice for other results.
+  const gLine = { A: 'An A. Clean. Your bank is proud.', B: 'A B. Respectable. Your bank nodded.', C: 'A C. Fine. Your bank shrugged.',
+    D: 'A D. Rough. Your bank winced.', E: 'An E. Ouch. Your bank looked away.', F: 'An F. Your bank needs a minute.' }[g.letter];
+  const topLine = !top.spent ? 'You barely spent. Literally.' : top.p === 'groceries' ? 'You ate well. Literally.' : top.p === 'fun' ? 'You treated yourself. Literally.' : 'Life happened. Literally.';
+  // The card slide is about the place you went most often, so pick by visits (then by amount), not by amount alone.
+  const pl = places.slice().sort((x, y) => y.n - x.n || y.g - x.g)[0];
+  // Poster layout: key line at the top, one big picture in the middle, Edd's line and the detail at the bottom.
+  const pv = (sk, hero, sh, ss) => `<div class="sk">${sk}</div><div class="shero">${hero}</div><div class="sh">${sh}</div><div class="ss">${ss}</div>`;
+  const ring = (frac, inner) => { const R = 70, W = 9, C = 2 * Math.PI * R, f = Math.max(0, Math.min(1, frac)); return `<svg viewBox="0 0 160 160" aria-hidden="true"><circle class="tk" cx="80" cy="80" r="${R}" fill="none" stroke-width="${W}"/>${f > 0 ? `<circle class="fg" cx="80" cy="80" r="${R}" fill="none" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 80 80)"/>` : ''}${inner || ''}</svg>`; };
+  const inc = monthCalcOf(state, P).total, kept = inc > 0 ? Math.max(0, Math.round((ns / inc) * 100)) : 0;
+  const spentAll = pots.reduce((t, x) => t + x.spent, 0);
+  const donut = () => { const R = 66, W = 22, C = 2 * Math.PI * R; let off = 0; const parts = pots.filter((x) => x.spent > 0);
+    return `<svg viewBox="0 0 160 160" aria-hidden="true"><circle class="tk" cx="80" cy="80" r="${R}" fill="none" stroke-width="${W}"/>${parts.map((x) => { const l = (C * x.spent) / spentAll, seg = `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${potColor[x.p]}" stroke-width="${W}" stroke-dasharray="${Math.max(0, l - (parts.length > 1 ? 3 : 0))} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`; off += l; return seg; }).join('')}<text x="80" y="74" text-anchor="middle" font-size="11" opacity=".6">spent</text><text x="80" y="96" text-anchor="middle" font-size="20" font-weight="800">${fmtN(spentAll)}</text></svg>`; };
+  const lt = leftToSpend(now), dial = () => { const R = 70, W = 11, C = 2 * Math.PI * R, arc = .75, v = lt.budget > 0 ? Math.max(0, Math.min(1, lt.left / lt.budget)) : 0;
+    return `<svg viewBox="0 0 160 140" aria-hidden="true"><circle class="tk" cx="80" cy="80" r="${R}" fill="none" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${C * arc} ${C}" transform="rotate(135 80 80)"/><circle class="fg" cx="80" cy="80" r="${R}" fill="none" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${C * arc * v} ${C}" transform="rotate(135 80 80)"/><text x="80" y="74" text-anchor="middle" font-size="11" opacity=".6">to spend</text><text x="80" y="98" text-anchor="middle" font-size="22" font-weight="800">${fmtN(lt.left)}</text></svg>`; };
+  const [nsW, nsF] = fmtN(Math.abs(ns)).split('.');
+  const budAll = pots.reduce((t, x) => t + Math.max(0, x.budget), 0), cycDays = Math.round((b - a) / 864e5) + 1, quietBad = best.g > 0 && ('DEF'.includes(g.letter) || (budAll > 0 && best.g > (budAll * 7) / Math.max(7, cycDays)));
   return [
-    `<div class="sk">${name} · ${range}</div><div class="sh">${name} is done</div><div class="sgr"><span class="gtile g-${g.letter}">${g.letter}</span><div><b>${g.score} points</b><div class="ss">${GRADE_SHORT[g.letter]}${gp ? ` · ${g.score >= gp.score ? '+' : ''}${g.score - gp.score} on ${monName(PP)}` : ''}</div></div></div>`,
-    `<div class="sk">Saved</div><div class="sh num">${sgnN(ns)}</div><div class="ss">${nsp == null ? 'Your first full month in the app.' : ns >= nsp ? `${fmtN(ns - nsp)} more than ${monName(PP)}.` : `${fmtN(nsp - ns)} less than ${monName(PP)}.`}</div>`,
-    `<div class="sk">Where your spending went</div><div class="sh">${top.spent ? `Most went on ${potName(top.p)}` : 'Hardly anything spent'}</div><div class="spots">${pots.map((x) => `<div class="spot"><div class="row2"><span>${potName(x.p)}</span><b class="num">${fmtN(x.spent)}</b></div><div class="sbar"><i style="width:${x.budget ? Math.min(100, Math.round((x.spent / x.budget) * 100)) : 0}%"></i></div><div class="ss">${x.budget ? `${Math.round((x.spent / x.budget) * 100)}% of ${fmtN(x.budget)}` : 'no budget'}</div></div>`).join('')}</div>`,
-    `<div class="sk">Best week</div><div class="sh">${dShort(best.from)} – ${dShort(best.to)}</div><div class="ss">${best.g <= 0 ? 'Nothing spent from your pots that week.' : `You spent ${fmtN(best.g)}${avg > 0 && best.g < avg ? `, ${Math.round((1 - best.g / avg) * 100)}% below your usual week` : ''}.`}</div>
-      <div class="sbars">${weeks.map((w, i) => `<div class="${w === best ? 'hi' : ''}" style="height:${Math.max(6, Math.round((w.g / maxW) * 100))}%"><small>wk ${i + 1}</small></div>`).join('')}</div>`,
-    `<div class="sk">Habits</div><div class="sh">${ex.length} thing${ex.length === 1 ? '' : 's'} logged</div><div class="ss">${places.length ? `Most at ${esc(places[0].name)}: ${fmtN(places[0].g)} over ${places[0].n} visit${places[0].n === 1 ? '' : 's'}.` : 'Add the shop as a note to see where you spend most.'}</div>${won ? `<div class="ss" style="margin-top:14px">Challenges finished: <b>${won}</b></div>` : ''}`,
-    `<div class="sk">Next up</div><div class="sh">On to ${monName(now)}</div><div class="ss">${fmtN(leftToSpend(now).left)} left to spend this cycle. You've got this.</div>`,
+    pv(`${name} · ${range}`, `${ring(g.score / 100)}<div class="bigL">${g.letter}</div>`, gLine,
+      `${g.score} points · ${GRADE_SHORT[g.letter]}${gp ? ` · ${g.score >= gp.score ? '+' : ''}${g.score - gp.score} on ${monName(PP)}` : ''}`),
+    pv('Saved', `<div><div class="bign num">${ns < 0 ? '−' : ''}${nsW}<small>.${nsF}</small></div>${inc > 0 && ns > 0 ? `<div class="kbar"><i style="width:${Math.min(100, kept)}%"></i></div><div class="lbl">${kept}% of your income, kept</div>` : ''}</div>`,
+      ns >= 0 ? 'Put away. Future you says thanks.' : 'Came out of savings. Future you noticed.', `${sgnN(ns)}${inc > 0 && ns > 0 ? ` · ${kept}% of your income` : ''}`),
+    pv('Where your spending went', spentAll > 0 ? `<div>${donut()}<div class="leg">${pots.map((x) => `<span><i style="background:${potColor[x.p]}"></i>${potName(x.p)} <b class="num">${fmtN(x.spent)}</b></span>`).join('')}</div></div>` : ring(0, '<text x="80" y="74" text-anchor="middle" font-size="11" opacity=".6">spent</text><text x="80" y="96" text-anchor="middle" font-size="20" font-weight="800">0.00</text>'),
+      topLine, pots.map((x) => x.budget ? `${potName(x.p)} ${Math.round((x.spent / x.budget) * 100)}%` : '').filter(Boolean).join(' · ') + (pots.some((x) => x.budget) ? ' of budget' : '')),
+    pv('Best week', `<div class="sbars">${weeks.map((w, i) => `<div class="${w === best ? 'hi' : ''}" style="height:${Math.max(4, Math.round((w.g / maxW) * 100))}%">${w === best ? `<em class="num">${fmtN(w.g)}</em>` : ''}<small>wk ${i + 1}</small></div>`).join('')}</div>`,
+      // Edd's bad-month line (5 Dec 2026): used on a D, E or F month, or when even the quietest week spent more than a normal week's share of the budget.
+      quietBad ? 'Your quietest week. Quiet-ish.' : 'Your quietest week',
+      quietBad ? `${dShort(best.from)} – ${dShort(best.to)}. ${fmtN(best.g)}. Start there.` : `${dShort(best.from)} – ${dShort(best.to)}. ${best.g <= 0 ? 'Nothing spent.' : `Just ${fmtN(best.g)}.`} Do that again.`),
+    pv('Habits', `${pl ? `<div class="ghost num">${ex.length}</div>` : ''}${pl ? `<div class="slips"><div class="s2"></div><div class="s1"></div><div class="s0"><div class="ct"><span>${esc(pl.name)}</span><span>${pl.n} visit${pl.n === 1 ? '' : 's'}</span></div><div class="chip"></div><b class="num">${fmtN(pl.g)}</b><div class="cn">Spent there in ${name}</div></div></div>` : `<div class="bigL num" style="opacity:1;position:static">${ex.length}</div>`}`,
+      pl && pl.n > 1 ? `${esc(pl.name)}. ${['', 'Once', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][pl.n] || pl.n} times. Might as well get the card.` : `${ex.length} thing${ex.length === 1 ? '' : 's'} logged`,
+      pl && pl.n > 1 ? `${pl.n} visits, ${fmtN(pl.g)}. ${ex.length} thing${ex.length === 1 ? '' : 's'} logged this month.${won ? ` Challenges finished: ${won}.` : ''}` : `${pl ? (pl.n > 1 ? `${esc(pl.name)} saw you ${pl.n} times. They’re not complaining.` : `${esc(pl.name)} saw you once. They’d like to see more of you.`) : 'Type the shop in the note to see who sees you most.'}${won ? ` Challenges finished: ${won}.` : ''}`),
+    pv('Next up', dial(), 'Fresh month. Clean slate.', `${fmtN(lt.left)} to spend. Easy does it.`),
   ];
 }
 let story = null; // { P, i, slides, t0, paused, raf }
